@@ -16,10 +16,10 @@ interface InvoiceCardProps {
   customerName: string;
   today: string;
   onMarkPaid: (id: string) => Promise<void>;
-  onCancelInvoice: (id: string) => Promise<void>;
+  
 }
 
-function InvoiceCard({ invoice, customerName, today, onMarkPaid, onCancelInvoice }: InvoiceCardProps) {
+function InvoiceCard({ invoice, customerName, today, onMarkPaid, }: InvoiceCardProps) {
   const [paying, setPaying] = useState(false);
   const status = getDisplayStatus(invoice, today);
 
@@ -45,9 +45,9 @@ function InvoiceCard({ invoice, customerName, today, onMarkPaid, onCancelInvoice
         </p>
         {invoice.dueDate && <p>Due {formatDate(invoice.dueDate)}</p>}
       </div>
-      <div className="invoice-side">
+        <div className="invoice-side">
         <StatusBadge status={status} />
-        {canTransition(invoice.status, 'Cancelled ') && (
+        {canTransition(invoice.status, 'Paid') && (
           <Button variant="secondary" onClick={handleMarkPaid} disabled={paying}>
             {paying ? 'Saving...' : 'Mark paid'}
           </Button>
