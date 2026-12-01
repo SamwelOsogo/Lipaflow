@@ -30,16 +30,23 @@ function readList<T>(key: string): T[] {
 function writeList<T>(key: string, list: T[]): void {
   localStorage.setItem(key, JSON.stringify(list));
 }
+type StoredCustomer = Omit<Customer, 'kraPin'> & { kraPin?: string };
+function readCustomers(): Customer[] {
+  return readList<StoredCustomer>(CUSTOMERS_KEY).map((c) => ({
+    ...c,
+    kraPin: c.kraPin ?? '',
+  }));
+}
 
 export async function getCustomers(): Promise<Customer[]> {
   await simulateNetwork();
-  return readList<Customer>(CUSTOMERS_KEY);
+  return readCustomers();
 }
 
 export async function createCustomer(data: NewCustomer): Promise<Customer> {
   await simulateNetwork();
   const customer: Customer = { ...data, id: crypto.randomUUID() };
-  writeList(CUSTOMERS_KEY, [...readList<Customer>(CUSTOMERS_KEY), customer]);
+  writeList(CUSTOMERS_KEY, [...readCustomers(), customer]);
   return customer;
 }
 
@@ -47,7 +54,7 @@ export async function deleteCustomer(id: string): Promise<void> {
   await simulateNetwork();
   writeList(
     CUSTOMERS_KEY,
-    readList<Customer>(CUSTOMERS_KEY).filter((c) => c.id !== id)
+    readCustomers().filter((c) => c.id !== id)
   );
 }
 
