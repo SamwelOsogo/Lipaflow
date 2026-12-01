@@ -23,13 +23,14 @@ return '';
 }
 
 
-
-export function validateKraPin(kraPin?: string): string {
-  if (!kraPin || !kraPin.trim()) return '';
-  const cleaned = kraPin.trim().toUpperCase();
-  if (!/^[AP]\d{9}[A-Z]$/.test(cleaned)) {
-    return 'Enter a valid KRA PIN (e.g. A123456789Z)';
+export function normalizeKraPin(pin: string): string {
+  return pin.trim().toUpperCase();
+}
+export function validateKraPin(pin: string): string {
+  const value = normalizeKraPin(pin);
+  if (!value)return '';
+  if (!/^[A-Z][0-9]{9}[A-Z]$/.test(value)) {
+    return 'Enter a valid KRA PIN, e.g. A123456789B';
   }
   return '';
 }
-
