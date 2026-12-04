@@ -59,14 +59,22 @@ describe('normalizeKraPin', () => {
 });
 
 describe('validateKraPin', () => {
-  it('treats an empty KRA PIN as valid, because it is optional', () => {
+  it('treats an empty PIN as valid, because it is optional', () => {
     expect(validateKraPin('')).toBe('');
     expect(validateKraPin('   ')).toBe('');
   });
-  it.each(['A123456789Z', 'P051365947M', 'a123456789z', 'A123456789Z '])('accepts %s', (pin) => {
+  it.each(['A123456789Z',
+     'P051365947M','a123456789z', ' A123456789Z '])('accepts %s', (pin) => {
     expect(validateKraPin(pin)).toBe('');
   });
-  it.each(['A12345678Z', 'A1234567890Z', 'B123456789Z', 'A123456789','1234567890','A123456789-','A 123456789 Z'])('rejects %s', (pin) => {
+  it.each([
+    'A12345678Z',
+   'A1234567890Z',
+'B123456789Z',
+    'A123456789',
+    '1234567890',
+    'A123456789-',
+    'A 123456789 Z'])('rejects %s', (pin) => {
     expect(validateKraPin(pin)).not.toBe('');
   }); });
 
