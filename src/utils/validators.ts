@@ -29,7 +29,7 @@ export function normalizeKraPin(pin: string): string {
 export function validateKraPin(pin: string): string {
   const value = normalizeKraPin(pin);
   if (!value)return '';
-  if (!/^[A-Z][0-9]{9}[A-Z]$/.test(value)) {
+  if (!/^[AP]\d{9}[A-Z]$/.test(value)) {
     return 'Enter a valid KRA PIN, e.g. A123456789B';
   }
   return '';
