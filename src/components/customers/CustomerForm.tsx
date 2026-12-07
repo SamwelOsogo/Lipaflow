@@ -5,10 +5,11 @@ import Button from '../ui/Button';
 import { validateName, validatePhone, validateEmail } from '../../utils/validators';
 import { getErrorMessage } from '../../utils/errors';
 import type { NewCustomer } from '../../types';
+import {normalizeKraPin, validateKraPin} from '../../utils/validators';
 
 type FormErrors = Partial<Record<keyof NewCustomer, string>>;
 
-const emptyForm: NewCustomer = { name: '', phone: '', email: '' };
+const emptyForm: NewCustomer = { name: '', phone: '', email: '',kraPin: '' };
 
 interface CustomerFormProps {
   onAddCustomer: (data: NewCustomer) => Promise<void>;
@@ -32,6 +33,7 @@ function CustomerForm({ onAddCustomer }: CustomerFormProps) {
       name: validateName(values.name),
       phone: validatePhone(values.phone),
       email: validateEmail(values.email),
+      kraPin: validateKraPin(values.kraPin),
     };
     setErrors(newErrors);
 
@@ -41,7 +43,7 @@ function CustomerForm({ onAddCustomer }: CustomerFormProps) {
     setSaving(true);
     setSubmitError('');
     try {
-      await onAddCustomer({ ...values, name: values.name.trim() });
+      await onAddCustomer({ ...values, name: values.name.trim(), kraPin: normalizeKraPin(values.kraPin) });
       setValues(emptyForm);
       setErrors({});
     } catch (err) {
@@ -78,6 +80,14 @@ function CustomerForm({ onAddCustomer }: CustomerFormProps) {
         onChange={handleChange}
         placeholder="e.g. wanjiku@example.com"
         error={errors.email}
+      />
+      <Input
+        label="KRA PIN (optional)"
+        name="kraPin"
+        value={values.kraPin}
+        onChange={handleChange}
+        placeholder="e.g. A123456789Z"
+        error={errors.kraPin}
       />
       {submitError && <p className="error-text">{submitError}</p>}
       <Button type="submit" disabled={saving}>

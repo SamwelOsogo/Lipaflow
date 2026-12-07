@@ -8,7 +8,7 @@ interface CustomerCardProps {
 }
 
 function CustomerCard({ customer, onDelete }: CustomerCardProps) {
-  const { id, name, phone, email } = customer;
+  const { id, name, phone, email, kraPin } = customer;
 
   function handleDelete() {
     if (window.confirm(`Delete ${name}?`)) {
@@ -22,6 +22,7 @@ function CustomerCard({ customer, onDelete }: CustomerCardProps) {
         <h4>{name}</h4>
         <p>{phone}</p>
         {email && <p>{email}</p>}
+        {kraPin && <p>KRA PIN: {kraPin}</p>}
       </div>
 <Button variant="quiet" onClick={handleDelete}>        Delete
       </Button>
