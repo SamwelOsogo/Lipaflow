@@ -20,7 +20,7 @@ describe('CustomerForm', () => {
     const {onAddCustomer,user}= setup();
     
     await user.click(SubmitButton());
-    expect(screen.getByText('Name is required ')).toBeInTheDocument();
+    expect(screen.getByText('Name is required')).toBeInTheDocument();
     expect(screen.getByText('Phone number is required')).toBeInTheDocument();
     expect(onAddCustomer).not.toHaveBeenCalled();
    });
@@ -30,7 +30,7 @@ describe('CustomerForm', () => {
     await user.type(screen.getByLabelText('Full name'), 'Wanjiku');
         await user.type(screen.getByLabelText('Phone number'), '12345');
             await user.click(SubmitButton());
-                expect(screen.getByText('/valid Kenyan number/i')).toBeInTheDocument();
+                expect(screen.getByText(/valid Kenyan number/i)).toBeInTheDocument();
                     expect(onAddCustomer).not.toHaveBeenCalled();
    });
 
@@ -45,7 +45,7 @@ describe('CustomerForm', () => {
           await user.type(screen.getByLabelText('KRA PIN (optional)'), 'B123');
 
           await user.click(SubmitButton());
-              expect(screen.getByText('/valid KRA PIN/i')).toBeInTheDocument();
+              expect(screen.getByText(/valid KRA PIN/i)).toBeInTheDocument();
               expect (onAddCustomer).not.toHaveBeenCalled();
             })
                 it('saves a valid customer with a trimmed name,then clears the form',async()=>{
@@ -75,9 +75,10 @@ describe('CustomerForm', () => {
    name:'Wanjiku Kamau',
    phone:'0712345678',
    email:'',
-   kraPin:'',
+   kraPin:'A123456789Z',
    });
   });
+});
   it('disables the button and shows saving... while the save is in progress',async()=>{
     let finish:()=>void=()=>{};
        const onAddCustomer= vi.fn(
@@ -105,6 +106,7 @@ describe('CustomerForm', () => {
                                 await fillValidForm(user);
                                            await user.click(SubmitButton());
 expect(await screen.findByText('Network error.Please try again.')).toBeInTheDocument();
-expect(screen.getByLabelText('Full name')).toHaveValue(' Wanjiku Kamau');
+expect(screen.getByLabelText('Full name')).toHaveValue('Wanjiku Kamau ');
            });
-          });
+      
+          
