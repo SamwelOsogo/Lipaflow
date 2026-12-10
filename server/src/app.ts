@@ -23,6 +23,7 @@ export function createApp() {
 
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     if (isBodyParseError(err)) {
+      void _next;
       res.status(400).json({ error: 'Invalid JSON' });
       return;
     }

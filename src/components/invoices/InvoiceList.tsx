@@ -2,7 +2,6 @@ import { useState } from 'react';
 import './InvoiceList.css';
 import InvoiceCard from './InvoiceCard';
 import Button from '../ui/Button';
-import { todayISO } from '../../utils/dates';
 import { getDisplayStatus } from '../../utils/invoiceStatus';
 import type { Customer, DisplayStatus, Invoice } from '../../types';
 
@@ -18,12 +17,11 @@ interface InvoiceListProps {
 
 function InvoiceList({ invoices, customers, onMarkPaid }: InvoiceListProps) {
   const [filter, setFilter] = useState<Filter>('All');
+  const today =new Date().toISOString().split('T')[0];
 
   if (invoices.length === 0) {
     return <p>No invoices yet. Create your first one above.</p>;
   }
-
-  const today = todayISO();
   const visible = [...invoices]
     .reverse()
     .filter((inv) => filter === 'All' || getDisplayStatus(inv, today) === filter);
