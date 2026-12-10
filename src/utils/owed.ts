@@ -17,5 +17,6 @@ export function summarizeOwed(invoices: readonly Invoice[], today: string): Owed
     if (status === 'Overdue') overdueCents += cents;
   }
 
+  
   return { waiting: waitingCents / 100, overdue: overdueCents / 100 };
 }
