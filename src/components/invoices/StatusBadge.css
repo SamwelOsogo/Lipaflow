@@ -12,7 +12,6 @@
 .badge-paid { color: var(--pen); transform: rotate(-2deg); }
 .badge-overdue { color: var(--stamp); transform: rotate(-2deg); }
 .badge-cancelled { color: var(--ink-muted); }
-
 .badge-pending {
   padding-left: 0;
   border-color: transparent;

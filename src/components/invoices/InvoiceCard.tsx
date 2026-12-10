@@ -15,7 +15,7 @@ interface InvoiceCardProps {
   invoice: Invoice;
   customerName: string;
   today: string;
-  onMarkPaid: (id: string) => Promise<void>;
+  onMarkPaid: (id: string) => Promise<void>
   
 }
 
