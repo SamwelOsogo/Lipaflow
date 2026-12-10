@@ -29,6 +29,7 @@ function CustomerForm({ onAddCustomer }: CustomerFormProps) {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
+
     const newErrors: FormErrors = {
       name: validateName(values.name),
       phone: validatePhone(values.phone),
@@ -43,7 +44,12 @@ function CustomerForm({ onAddCustomer }: CustomerFormProps) {
     setSaving(true);
     setSubmitError('');
     try {
-      await onAddCustomer({ ...values, name: values.name.trim(), kraPin: normalizeKraPin(values.kraPin) });
+      await onAddCustomer({
+         ...values,
+         name: values.name.trim(),
+         phone: values.phone.trim(),
+         email: values.email.trim(),
+         kraPin: normalizeKraPin(values.kraPin) });
       setValues(emptyForm);
       setErrors({});
     } catch (err) {
@@ -73,6 +79,14 @@ function CustomerForm({ onAddCustomer }: CustomerFormProps) {
         error={errors.phone}
       />
       <Input
+        label="KRA PIN (optional)"
+        name="kraPin"
+        value={values.kraPin}
+        onChange={handleChange}
+        placeholder="e.g. A123456789Z"
+        error={errors.kraPin}
+      />
+      <Input
         label="Email (optional)"
         name="email"
         type="email"
@@ -81,14 +95,7 @@ function CustomerForm({ onAddCustomer }: CustomerFormProps) {
         placeholder="e.g. wanjiku@example.com"
         error={errors.email}
       />
-      <Input
-        label="KRA PIN (optional)"
-        name="kraPin"
-        value={values.kraPin}
-        onChange={handleChange}
-        placeholder="e.g. A123456789Z"
-        error={errors.kraPin}
-      />
+      
       {submitError && <p className="error-text">{submitError}</p>}
       <Button type="submit" disabled={saving}>
         {saving ? 'Saving...' : 'Add customer'}

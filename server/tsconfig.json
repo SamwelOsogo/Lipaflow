@@ -1,0 +1,19 @@
+{
+    "compilerOptions":{
+        "target": "es2025",
+        "module": "nodenext",
+        "moduleResolution":"nodenext",
+        "strict": true,
+        "noUncheckedIndexedAccess":true,
+        "noUnusedLocals":true,
+        "noUnusedParameters": true,
+        "verbatimModuleSyntax":true,
+        "erasableSyntaxOnly": true,
+        "skipLibCheck": true,
+        "outDir":"dist",
+        "rootDir": "src",
+        "types": ["node"]
+    },
+    "include": ["src"]
+
+    }

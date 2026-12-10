@@ -1,4 +1,4 @@
-import type { Invoice } from '../types';
+import type { Invoice } from '../types'
 
 export interface InvoicesState {
   invoices: Invoice[];
@@ -37,7 +37,7 @@ export function invoicesReducer(
         ...state,
         invoices: state.invoices.map((inv) =>
           inv.id === action.invoice.id ? action.invoice : inv
-        ),
+                ),
       };
   }
 }
