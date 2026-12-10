@@ -13,6 +13,8 @@ describe('summarizeOwed', () => {
     expect(summarizeOwed(invoices, today)).toEqual({ waiting: 1000, overdue: 500 });
   });
 
+
+  
   it('ignores paid and cancelled invoices', () => {
     const invoices = [
       makeInvoice({ id: 'a', total: 1000, status: 'Paid' }),
