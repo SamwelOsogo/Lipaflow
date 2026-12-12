@@ -38,6 +38,7 @@ describe('malformed JSON',() =>{
          expect (response.body).toEqual({error: 'Invalid JSON' }) ;
     });
         describe("GET /ready", () => {
+         
   it("returns 200 when checkDatabase succeeds", async () => {
     const app = createApp({
       checkDatabase: vi.fn().mockResolvedValue(undefined),
@@ -62,4 +63,14 @@ describe('malformed JSON',() =>{
     expect(errorSpy).toHaveBeenCalled();
   });
     });
+    describe('unexpected errors',() =>{
+      it("returns 500 internal server error when a route passes an unexpected error", async() =>{
+        const errorSpy = vi.spyOn(console,'error').mockImplementation(() => {});
+        const response = await request(makeApp()).get('/boom');
+         expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: "Internal server error" });
+    expect(errorSpy).toHaveBeenCalled();
+
+      })
+    })
 });
