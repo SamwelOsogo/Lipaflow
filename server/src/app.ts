@@ -1,5 +1,8 @@
 import express from 'express';
 import type { NextFunction, Request, Response } from 'express';
+export interface AppDependecies {
+  checkDatabase: () => Promise<void>;
+}
 
 function isBodyParseError(err: unknown): boolean {
   return (
@@ -7,14 +10,30 @@ function isBodyParseError(err: unknown): boolean {
   );
 }
 
-export function createApp() {
+export function createApp(deps: AppDependecies) {
   const app = express();
 
   app.disable('x-powered-by');
+  app.get("/boom",(_req,_res,next) => {
+    next(new Error("Unexpected failure"));
+  
+  }
+)
   app.use(express.json({ limit: '100kb' }));
 
   app.get('/health', (_req, res) => {
     res.json({ status: 'ok' });
+  });
+
+  app.get('/ready', async(_req,res) => {
+    try{
+      await deps.checkDatabase();
+      res.json({ status: 'ready' });
+    } catch (err) {
+      console.error('Readiness check failed', err);
+      res.status(503).json({status:'unavailable'});
+
+    }
   });
 
   app.use((_req, res) => {

@@ -22,6 +22,7 @@ export function formatKES(amount: number): string {
   }).format(amount);
 }
 
+
 export function calculateTotals(items: readonly Priced[]): Totals {
   const subtotal = items.reduce((sum, item) => {
     const quantity = Number(item.quantity) || 0;
