@@ -35,6 +35,7 @@ describe('calculateTotals', () => {
     const totals = calculateTotals([
       { quantity: 'abc', price: '100' },
       { quantity: 2, price: 50 },
+        { quantity: 2, price: 'xyz' },
     ]);
     expect(totals).toEqual({ subtotal: 100, vat: 16, total: 116 });
   });
